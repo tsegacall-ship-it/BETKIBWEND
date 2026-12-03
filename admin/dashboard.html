@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Kasa Games</title>
+</head>
+<body>
+    <div class="admin-dashboard" id="adminDashboard">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <h1 class="admin-title">Admin Dashboard</h1>
+            </div>
+            <div class="admin-header-right">
+                <div class="admin-user-info">
+                    <span class="admin-role-badge">Super Admin</span>
+                    <button class="admin-logout-btn" id="adminLogoutBtn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Tabs -->
+        <nav class="admin-main-tabs" role="tablist" aria-label="Main dashboard sections">
+        </nav>
+
+        <!-- Tab Panels -->
+        <main class="admin-main">
+        </main>
+    </div>
+
+    <!-- Rule Modal -->
+    <div class="modal-overlay" id="ruleModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="ruleModalTitle">Add Rule</h3>
+                <button class="modal-close" id="closeRuleModal">&times;</button>
+            </div>
+            <form class="modal-form" id="ruleForm">
+                <input type="hidden" id="ruleType" name="ruleType">
+                <input type="hidden" id="ruleEditId" name="ruleEditId">
+                <div class="form-row">
+                    <label>Rule Name:
+                        <input type="text" name="name" required placeholder="e.g., High Volume Match Boost">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>Condition:
+                        <select name="condition" required>
+                            <option value="volume_gt">Bet Volume Greater Than</option>
+                            <option value="margin_lt">Margin Less Than</option>
+                            <option value="time_before_kickoff">Minutes Before Kickoff</option>
+                            <option value="odds_change">Odds Change Percentage</option>
+                            <option value="manual">Manual Trigger</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>Value:
+                        <input type="number" name="value" step="0.01" required placeholder="Threshold value">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>Action:
+                        <select name="action" required>
+                            <option value="adjust_margin">Adjust Margin</option>
+                            <option value="adjust_odds">Adjust Odds</option>
+                            <option value="toggle_market">Toggle Market</option>
+                            <option value="alert">Send Alert</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>Action Value:
+                        <input type="number" name="actionValue" step="0.01" placeholder="Adjustment amount">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        <input type="checkbox" name="enabled" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Enabled</span>
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelRuleBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Rule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="/public/js/site-settings.js?v=20261115143430"></script>
+</body>
+</html>
